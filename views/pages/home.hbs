@@ -1,0 +1,40 @@
+<section class="grid gap-10 lg:grid-cols-2 lg:items-center">
+  <div class="space-y-6">
+    <p class="text-sm font-medium uppercase tracking-wider text-violet-400">Random Image API</p>
+    <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+      Curated anime &amp; furry images on demand
+    </h1>
+    <p class="text-lg text-zinc-400">
+      Fetch a random image from organized folders under <code class="rounded bg-zinc-800 px-1.5 py-0.5 text-sm">sfw</code>,
+      <code class="rounded bg-zinc-800 px-1.5 py-0.5 text-sm">nsfw</code>, and
+      <code class="rounded bg-zinc-800 px-1.5 py-0.5 text-sm">furry</code> categories.
+      Images are public once you have the URL; API access requires a key.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a href="/request-access" class="btn-primary">Request Access</a>
+      <a href="/docs" class="btn-secondary">View API Docs</a>
+    </div>
+  </div>
+
+  <div class="card space-y-4">
+    <h2 class="text-xl font-semibold text-white">How it works</h2>
+    <ol class="space-y-3 text-sm text-zinc-300">
+      <li><span class="font-medium text-violet-400">1.</span> Request access and wait for admin approval.</li>
+      <li><span class="font-medium text-violet-400">2.</span> Log in to receive your API key.</li>
+      <li><span class="font-medium text-violet-400">3.</span> Call <code class="rounded bg-zinc-800 px-1">GET /api/v1/image</code> with <code class="rounded bg-zinc-800 px-1">category</code> and <code class="rounded bg-zinc-800 px-1">type</code>.</li>
+      <li><span class="font-medium text-violet-400">4.</span> Use the returned public URL to display the image.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="mt-16">
+  <h2 class="mb-6 text-2xl font-semibold text-white">Categories</h2>
+  <div class="grid gap-4 sm:grid-cols-3">
+    {{#each categories}}
+      <div class="card">
+        <h3 class="text-lg font-medium capitalize text-white">{{this}}</h3>
+        <p class="mt-2 text-sm text-zinc-400">Random images from <code class="rounded bg-zinc-800 px-1">media/{{this}}/{type}/</code></p>
+      </div>
+    {{/each}}
+  </div>
+</section>

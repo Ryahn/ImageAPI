@@ -1,0 +1,25 @@
+<div class="mx-auto max-w-2xl space-y-6">
+  <div>
+    <h1 class="text-3xl font-bold text-white">Dashboard</h1>
+    <p class="mt-2 text-zinc-400">Welcome, {{user.name}}.</p>
+  </div>
+
+  <div class="card space-y-4">
+    <h2 class="text-xl font-semibold text-white">API Key</h2>
+
+    {{#if hasKey}}
+      <p class="text-sm text-zinc-300">
+        You have an active API key. Use the key provided when your account was approved.
+        If you lost it, contact an admin to regenerate one.
+      </p>
+    {{else}}
+      <p class="text-sm text-zinc-300">No active API key found for your account.</p>
+    {{/if}}
+
+    <p class="text-sm text-zinc-400">
+      Send your key as <code class="rounded bg-zinc-800 px-1">Authorization: Bearer &lt;key&gt;</code>
+      or <code class="rounded bg-zinc-800 px-1">X-API-Key</code> header.
+    </p>
+    <a href="/docs" class="btn-secondary inline-flex">Read the API docs</a>
+  </div>
+</div>

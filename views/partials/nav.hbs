@@ -1,0 +1,22 @@
+<header class="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+    <a href="/" class="text-lg font-semibold text-white">Image API</a>
+    <nav class="flex flex-wrap items-center gap-4 text-sm text-zinc-300">
+      <a href="/" class="hover:text-white">Home</a>
+      <a href="/docs" class="hover:text-white">Docs</a>
+      <a href="/request-access" class="hover:text-white">Request Access</a>
+      {{#if user}}
+        {{#if (eq user.role "admin")}}
+          <a href="/admin" class="hover:text-white">Admin</a>
+        {{else}}
+          <a href="/dashboard" class="hover:text-white">Dashboard</a>
+        {{/if}}
+        <form action="/logout" method="post" class="inline">
+          <button type="submit" class="hover:text-white">Logout</button>
+        </form>
+      {{else}}
+        <a href="/login" class="hover:text-white">Login</a>
+      {{/if}}
+    </nav>
+  </div>
+</header>

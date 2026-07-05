@@ -1,0 +1,49 @@
+<div class="mx-auto max-w-2xl">
+  <h1 class="mb-2 text-3xl font-bold text-white">Request Access</h1>
+  <p class="mb-8 text-zinc-400">Accounts are created by an admin after review. No self-registration.</p>
+
+  {{#if flash}}
+    <div class="alert-{{flash.type}} mb-6">{{flash.message}}</div>
+  {{/if}}
+
+  {{#if error}}
+    <div class="alert-error mb-6">{{error}}</div>
+  {{/if}}
+
+  <form action="/request-access" method="post" class="card space-y-5">
+    <div>
+      <label class="label" for="name">Name</label>
+      <input class="input" type="text" id="name" name="name" required value="{{form.name}}">
+    </div>
+
+    <div>
+      <label class="label" for="email">Email</label>
+      <input class="input" type="email" id="email" name="email" required value="{{form.email}}">
+    </div>
+
+    <div>
+      <label class="label" for="reason">Reason (optional)</label>
+      <textarea class="input min-h-24" id="reason" name="reason">{{form.reason}}</textarea>
+    </div>
+
+    <div class="honeypot" aria-hidden="true">
+      <label for="website">Website</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <altcha-widget challengeurl="/altcha/challenge"></altcha-widget>
+
+    <button type="submit" class="btn-primary w-full">Submit Request</button>
+  </form>
+</div>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/altcha@1.4.1/dist/altcha.min.js"></script>
+<script>
+  document.querySelector("form").addEventListener("submit", function (event) {
+    const widget = document.querySelector("altcha-widget");
+    if (!widget?.value) {
+      event.preventDefault();
+      alert("Please wait for captcha verification.");
+    }
+  });
+</script>

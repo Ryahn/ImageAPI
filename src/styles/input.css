@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  @apply bg-zinc-950 text-zinc-100 antialiased;
+}
+
+.card {
+  @apply rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 shadow-lg shadow-black/20;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-violet-500;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2 text-sm font-medium text-zinc-100 transition hover:bg-zinc-700;
+}
+
+.input {
+  @apply w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30;
+}
+
+.label {
+  @apply mb-1 block text-sm font-medium text-zinc-300;
+}
+
+.alert-success {
+  @apply rounded-lg border border-emerald-800/60 bg-emerald-950/40 px-4 py-3 text-sm text-emerald-200;
+}
+
+.alert-error {
+  @apply rounded-lg border border-red-800/60 bg-red-950/40 px-4 py-3 text-sm text-red-200;
+}
+
+.alert-info {
+  @apply rounded-lg border border-sky-800/60 bg-sky-950/40 px-4 py-3 text-sm text-sky-200;
+}
+
+.honeypot {
+  @apply absolute left-[-9999px] h-0 w-0 overflow-hidden opacity-0;
+}
